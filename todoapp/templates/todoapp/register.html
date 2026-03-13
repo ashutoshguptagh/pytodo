@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #dbeafe, #fce7f3);
+    }
+
+    .wrapper{
+      max-width: 430px;
+      width: 100%;
+      background: rgba(255,255,255,0.96);
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.1);
+      animation: slideUp 0.5s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wrapper h2{
+      font-size: 26px;
+      font-weight: 600;
+      color: #111827;
+      text-align: center;
+    }
+
+    .subtitle{
+      text-align: center;
+      font-size: 14px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    .message{
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #b91c1c;
+    }
+
+    form{
+      margin-top: 28px;
+    }
+
+    .input-box{
+      margin-bottom: 18px;
+    }
+
+    .input-box input{
+      width: 100%;
+      height: 50px;
+      padding: 0 15px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1.5px solid #d1d5db;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    .input-box input:focus{
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+    }
+
+    .button input{
+      width: 100%;
+      height: 50px;
+      border-radius: 14px;
+      border: none;
+      background: #6366f1;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .button input:hover{
+      background: #4f46e5;
+      transform: translateY(-1px);
+    }
+
+    .divider{
+      height: 1px;
+      background: #e5e7eb;
+      margin: 22px 0;
+    }
+
+    .links{
+      text-align: center;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .links a{
+      color: #6366f1;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .links a:hover{
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+    <h2>Create Account </h2>
+    <p class="subtitle">Join and manage your tasks smartly</p>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="message">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="input-box">
+        <input type="text" name="username" placeholder="Create a username" required>
+      </div>
+
+      <div class="input-box">
+        <input type="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-box">
+        <input type="password" name="password" placeholder="Create a password" required>
+      </div>
+
+      <div class="input-box button">
+        <input type="submit" value="Register">
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="links">
+        <p>Already have an account? <a href="/login">Login</a></p>
+        <p style="margin-top:6px;"><a href="#">Forgot password?</a></p>
+      </div>
+    </form>
+  </div>
+</body>
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:1050;">
+  <div class="bg-dark text-white px-3 py-2 rounded-pill shadow small">
+    Built by 
+    <a href="#" class="text-info fw-semibold text-decoration-none">
+      Ashutosh
+    </a> 🚀
+  </div>
+</div>
+
+</html>
